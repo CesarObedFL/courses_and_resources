@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <!-- METAS BÁSICAS -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- title (max 60 chars) -->
+  <title>page title</title>
+
+  <!-- meta description (max 160 chars) -->
+  <meta name="description" content="description text">
+
+  <!-- keywords -->
+  <meta name="keywords" content="word 1, word 2, word 3, ..., word x">
+
+  <!-- Author and Robots -->
+  <meta name="author" content="">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="googlebot" content="index, follow">
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:title" content="">
+  <meta property="og:description" content="">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.domain.com.mx/">
+  <!-- Reemplaza con la URL de tu imagen destacada (1200x630px recomendado) -->
+  <meta property="og:image" content="https://www.domain.com.mx/images/og-image.jpg">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="site name">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="">
+  <meta name="twitter:description" content="">
+  <!-- Reemplaza con la URL de tu imagen para Twitter -->
+  <meta name="twitter:image" content="https://www.domain.com.mx/images/twitter-image.jpg">
+
+  <!-- CANONICAL (evita contenido duplicado) -->
+  <link rel="canonical" href="https://www.domain.com.mx/">
+
+  <!-- 
+       VERIFICACIÓN DE GOOGLE SEARCH CONSOLE
+       (Reemplaza con tu código de verificación)
+       =========================================== -->
+  <meta name="google-site-verification" content="TU_CODIGO_DE_VERIFICACION_AQUI">
+
+  <!-- TEMA DE COLOR (para navegadores móviles) -->
+  <meta name="theme-color" content="#1098c2">
+
+  <!-- (OPCIONAL) ETIQUETA PARA GEO-LOCALIZACIÓN -->
+  <meta name="geo.region" content="MX-JAL">
+  <meta name="geo.placename" content="Guadalajara">
+  <meta name="geo.position" content="20.6596988,-103.3496092">
+  <meta name="ICBM" content="20.6596988, -103.3496092">
+
+  <!-- Useful labels -->
+  <meta name="distribution" content="global">
+  <meta name="language" content="es">
+  <meta name="revisit-after" content="7 days">
+  <meta name="copyright" content="">
+
+  <!-- ===========================================
+       ENLACES A RECURSOS EXTERNOS (CSS, FUENTES, ETC.)
+       =========================================== -->
+  <!-- Aquí van tus hojas de estilo, fuentes, etc. -->
+  
+</head>
