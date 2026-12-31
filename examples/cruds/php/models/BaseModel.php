@@ -1,6 +1,6 @@
 <?php
 
-require_once $_SERVER['DOCUMENT_ROOT'].'/courses_and_resources/examples/cruds/php/config/database.php';
+require_once $_SERVER['DOCUMENT_ROOT'].'/courses_and_resources/examples/cruds/php/config/Database.php';
 
 class BaseModel {
 
