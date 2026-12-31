@@ -12,7 +12,7 @@ class BaseModel {
     }
 
     // database functions 
-    public function get_all($table)
+    public static function get_all($table)
     {
         $query = $this->db->query("SELECT * FROM $table ORDER BY id DESC");
         return $query;
