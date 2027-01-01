@@ -81,7 +81,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-primary" id="save">Save</button>
+                    <button type="button" class="btn btn-primary" id="save_edit">Save</button>
                 </div>
             </div>
         </div>
@@ -103,6 +103,8 @@
                     formModal.show();
                 }
             );
+
+            document.getElementById('save_edit').addEventListener('click', save_edit);
 
             // Delegación de eventos para Edit y Delete
             table.addEventListener('click', (e) => {
@@ -140,8 +142,9 @@
                 }
             }
 
-            // == UPDATE ==
-            async function create() {
+            // == CREATE & UPDATE ==
+            async function save_edit() {
+                const id = document.getElementById('register-id').value;
                 const payload = {
                     brand: document.getElementById('register-brand').value,
                     model: document.getElementById('register-model').value,
@@ -149,26 +152,53 @@
                 };
 
                 try {
-                    const res = await fetch(`${BASE}/api/rows`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-                    if (!res.ok) throw new Error('Error al crear');
-
-                    const row = table.querySelector(`tr[data-id="${id}"]`);
-                    if (row) {
-                        const cells = row.querySelectorAll('td');
-                        const keys = ['id', 'brand', 'model', 'stock'];
-                        keys.forEach((key, i) => {
-                            cells[i].textContent = payload[key];
+                    let res;
+                    if (id) {
+                        res = await fetch(`/api/rows/${id}`, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
                         });
+                    } else {
+                        res = await fetch(`/api/rows`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+                    }
+
+                    if (!res.ok) throw new Error('Error al guardar');
+                    const saved = await res.json();
+
+                    if (id) {
+                        // Actualizar fila existente
+                        const row = table.querySelector(`tr[data-id="${id}"]`);
+                        if (row) {
+                            const cells = row.querySelectorAll('td');
+                            cells[1].textContent = saved.brand;
+                            cells[2].textContent = saved.model;
+                            cells[3].textContent = saved.stock;
+                        }
+                    } else {
+                        // Insertar nueva fila
+                        table.querySelector('tbody').insertAdjacentHTML('beforeend', `
+                            <tr data-id="${saved.id}">
+                                <td>${saved.id}</td>
+                                <td>${saved.brand}</td>
+                                <td>${saved.model}</td>
+                                <td>${saved.stock}</td>
+                                <td>
+                                    <button class="btn btn-sm btn-warning btn-edit" data-id="${saved.id}">Edit</button>
+                                    <button class="btn btn-sm btn-danger btn-delete" data-id="${saved.id}">Delete</button>
+                                </td>
+                            </tr>
+                        `);
                     }
 
                     formModal.hide();
                 } catch (err) {
                     console.error(err);
-                    alert('No se pudo crear el registro.');
+                    alert('No se pudo guardar el registro.');
                 }
             }
 
@@ -184,40 +214,6 @@
                 } catch (err) {
                     console.error(err);
                     alert('No se pudo obtener registros.');
-                }
-            }
-
-            // == UPDATE ==
-            async function update() {
-                const id = document.getElementById('register-id').value;
-                const payload = {
-                    brand: document.getElementById('register-brand').value,
-                    model: document.getElementById('register-model').value,
-                    stock: document.getElementById('register-stock').value,
-                };
-
-                try {
-                    const res = await fetch(`${BASE}/api/rows/${id}`, {
-                        method: 'PUT',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-                    if (!res.ok) throw new Error('Error al actualizar');
-
-                    // Actualiza la fila en la tabla
-                    const row = table.querySelector(`tr[data-id="${id}"]`);
-                    if (row) {
-                        const cells = row.querySelectorAll('td');
-                        const keys = ['id', 'brand', 'model', 'stock'];
-                        keys.forEach((key, i) => {
-                            cells[i].textContent = payload[key];
-                        });
-                    }
-
-                    formModal.hide();
-                } catch (err) {
-                    console.error(err);
-                    alert('No se pudo actualizar el registro.');
                 }
             }
 
