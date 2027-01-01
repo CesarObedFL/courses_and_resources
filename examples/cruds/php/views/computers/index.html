@@ -93,10 +93,14 @@
             const formModalEl = document.getElementById('formModal');
             const formModal = new bootstrap.Modal(formModalEl);
 
+            const BASE = '/courses_and_resources/examples/cruds/php/public';
+
             const createBtn = document.getElementById('btn-create').addEventListener('click',
                 (e) => {
                     document.getElementById('formModalLabel').textContent = 'CREATE';
-                    formModal.show()
+                    document.getElementById('form').reset();
+                    document.getElementById('register-id').value = '';
+                    formModal.show();
                 }
             );
 
@@ -114,13 +118,10 @@
                 }
             });
 
-            // Guardar cambios del modal
-            document.getElementById('save').addEventListener('click', save);
-
             async function openModal(id) {
                 if (id) {
                     try {
-                        const res = await fetch(`/api/rows/${id}`);
+                        const res = await fetch(`${BASE}/api/rows/${id}`);
                         if (!res.ok) throw new Error('Error al obtener el registro');
                         const data = await res.json();
 
@@ -139,7 +140,55 @@
                 }
             }
 
-            async function saveEdit() {
+            // == UPDATE ==
+            async function create() {
+                const payload = {
+                    brand: document.getElementById('register-brand').value,
+                    model: document.getElementById('register-model').value,
+                    stock: document.getElementById('register-stock').value,
+                };
+
+                try {
+                    const res = await fetch(`${BASE}/api/rows`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!res.ok) throw new Error('Error al crear');
+
+                    const row = table.querySelector(`tr[data-id="${id}"]`);
+                    if (row) {
+                        const cells = row.querySelectorAll('td');
+                        const keys = ['id', 'brand', 'model', 'stock'];
+                        keys.forEach((key, i) => {
+                            cells[i].textContent = payload[key];
+                        });
+                    }
+
+                    formModal.hide();
+                } catch (err) {
+                    console.error(err);
+                    alert('No se pudo crear el registro.');
+                }
+            }
+
+            // == READ ==
+            async function read() {
+                try {
+                    const res = await fetch(`${BASE}/api/rows`, {
+                        method: 'GET',
+                        headers: { 'Content-Type': 'application/json' },
+                    });
+
+
+                } catch (err) {
+                    console.error(err);
+                    alert('No se pudo obtener registros.');
+                }
+            }
+
+            // == UPDATE ==
+            async function update() {
                 const id = document.getElementById('register-id').value;
                 const payload = {
                     brand: document.getElementById('register-brand').value,
@@ -148,7 +197,7 @@
                 };
 
                 try {
-                    const res = await fetch(`/api/rows/${id}`, {
+                    const res = await fetch(`${BASE}/api/rows/${id}`, {
                         method: 'PUT',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(payload)
@@ -172,12 +221,12 @@
                 }
             }
 
-            // === ELIMINAR ===
+            // === DELETE ===
             async function deleteRow(id) {
                 if (!confirm('¿Seguro que deseas eliminar este registro?')) return;
 
                 try {
-                    const res = await fetch(`/api/rows/${id}`, { method: 'DELETE' });
+                    const res = await fetch(`${BASE}/api/rows/${id}`, { method: 'DELETE' });
                     if (!res.ok) throw new Error('Error al eliminar');
 
                     const row = table.querySelector(`tr[data-id="${id}"]`);
