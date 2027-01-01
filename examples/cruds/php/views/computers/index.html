@@ -88,12 +88,42 @@
     </div>
 
     <script>
+        const BASE = '/courses_and_resources/examples/cruds/php/public';
+
+        async function loadTable() {
+            try {
+                const res = await fetch(`${BASE}/api/rows`);
+                if (!res.ok) throw new Error('Error al cargar');
+                const computers = await res.json();
+
+                const tbody = document.querySelector('#data-table tbody');
+                tbody.innerHTML = '';
+
+                computers.forEach(c => {
+                    tbody.insertAdjacentHTML('beforeend', `
+                        <tr data-id="${c.id}">
+                            <td>${c.id}</td>
+                            <td>${c.brand}</td>
+                            <td>${c.model}</td>
+                            <td>${c.stock}</td>
+                            <td>
+                                <button class="btn btn-sm btn-warning btn-edit" data-id="${c.id}">Edit</button>
+                                <button class="btn btn-sm btn-danger btn-delete" data-id="${c.id}">Delete</button>
+                            </td>
+                        </tr>
+                    `);
+                });
+            } catch (err) {
+                console.error(err);
+                alert('No se pudieron cargar los registros.');
+            }
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
+            loadTable();
             const table = document.getElementById('data-table');
             const formModalEl = document.getElementById('formModal');
             const formModal = new bootstrap.Modal(formModalEl);
-
-            const BASE = '/courses_and_resources/examples/cruds/php/public';
 
             const createBtn = document.getElementById('btn-create').addEventListener('click',
                 (e) => {
@@ -154,13 +184,15 @@
                 try {
                     let res;
                     if (id) {
-                        res = await fetch(`/api/rows/${id}`, {
+                        console.log('update');
+                        res = await fetch(`${BASE}/api/rows/${id}`, {
                             method: 'PUT',
                             headers: { 'Content-Type': 'application/json' },
                             body: JSON.stringify(payload)
                         });
                     } else {
-                        res = await fetch(`/api/rows`, {
+                        console.log('create');
+                        res = await fetch(`${BASE}/api/rows`, {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
                             body: JSON.stringify(payload)

@@ -23,8 +23,8 @@ class ComputersController
 
     public function read()
     {
-        $computers = Computers::get_all('Computers'); 
-        require_once $_SERVER['DOCUMENT_ROOT'].'/courses_and_resources/examples/cruds/php/views/computers/index.php';
+        $computers = Computers::get_all('Computers');
+        echo json_encode($computers);
     }
 
     public function update()
